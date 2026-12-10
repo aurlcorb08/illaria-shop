@@ -18,6 +18,7 @@ export function validateLogin({email, password}) {
     const errors = {};
     if (!isEmail(email)) errors.email = 'Entrez une adresse email valide.';
     if (!password) errors.password = "Entrez votre mot de passe.";
+   
     return errors;
 }
 
@@ -28,6 +29,7 @@ export function validateRegister({name, email, password, confirm}) {
     if (password.length < 8) errors.password = 'Au moins 8 caractères.';
     else if (!/\d/.test(password)) errors.password = 'Ajoutez au moins un chiffre';
     if (confirm !== password) errors.confirm = 'Les mots de passe ne corespondent pas.';
+  
     return errors;
 }
 
@@ -38,5 +40,6 @@ export function validateCheckout({fullName, email, phone, address, city}) {
     if (!isPhone(phone)) errors.phone = 'Numéro invalide.';
     if (address.trim().length < 6) errors.address = 'Entrez une adresse de livraison précise.';
     if (!city) errors.city = 'Choisissez une ville.';
+   
     return errors;
 }

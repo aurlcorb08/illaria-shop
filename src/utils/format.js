@@ -4,7 +4,7 @@ const nombre = new Intl.NumberFormat('fr-FR');
 
 // 12500 -> "12 500 CFA"
 
-export function formatPrices(value) {
+export function formatPrice(value) {
     return `${nombre.format(value).replace(/[\u00A0\u202F]/g, ' ')} FCFA`;
 }
 

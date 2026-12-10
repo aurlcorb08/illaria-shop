@@ -1,15 +1,17 @@
+import { products } from './data/products.js';
+import { formatPrice } from './utils/format.js';
+
 function App() {
   return (
     <div className="container section">
-      <span className="eyebrow">Design System</span>
-      <h1 className="text-gradient">Ilaria Shop</h1>
-      <p className="muted">Variables, buttons et animations sont prets.</p>
-      <p style={{ display: 'flex', gap: '.75rem', marginTop: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
-        <button className="btn btn-primary">Principal</button>
-        <button className="btn btn-outline">Secondaire</button>
-        <button className="btn btn-ghost">Discret</button>
-        <span className="badge">Nouveau</span>
-      </p>
+      <h1 className='text-gradient'>{products.length} produits</h1>
+      <ul style={{marginTop: '1rem'}}>
+        {products.slice(0, 5).map((p) => (
+          <li key={p.id}>
+            {p.emoji} {p.name} - {formatPrice(p.price)}
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
